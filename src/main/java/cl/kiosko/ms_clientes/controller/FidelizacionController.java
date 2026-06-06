@@ -1,15 +1,17 @@
 package cl.kiosko.ms_clientes.controller;
 
-import cl.kiosko.ms_clientes.DTO.FidelizacionDTO;
-import cl.kiosko.ms_clientes.model.Fidelizacion;
+import cl.kiosko.ms_clientes.DTO.FidelizacionRequestDTO;
+import cl.kiosko.ms_clientes.DTO.FidelizacionResponseDTO;
 import cl.kiosko.ms_clientes.service.FidelizacionService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
 @RestController
-@RequestMapping("/api/v1/fidelizacion")
+@RequestMapping("/api/v1/fidelizaciones")
 public class FidelizacionController {
 
     private final FidelizacionService service;
@@ -18,25 +20,41 @@ public class FidelizacionController {
         this.service = service;
     }
 
-    @GetMapping
-    public List<Fidelizacion> listar() {
-        return service.listar();
+    @PostMapping
+    public ResponseEntity<FidelizacionResponseDTO> crear(
+            @Valid @RequestBody FidelizacionRequestDTO dto) {
+
+        FidelizacionResponseDTO response = service.crear(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PostMapping
-    public Fidelizacion crear(@Valid @RequestBody FidelizacionDTO dto) {
-        return service.crear(dto);
+    @GetMapping
+    public ResponseEntity<List<FidelizacionResponseDTO>> listar() {
+
+        return ResponseEntity.ok(service.listar());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<FidelizacionResponseDTO> obtener(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(service.obtener(id));
     }
 
     @PutMapping("/{id}")
-    public Fidelizacion actualizar(@PathVariable Long id,
-                                   @Valid @RequestBody FidelizacionDTO dto) {
-        return service.actualizar(id, dto);
+    public ResponseEntity<FidelizacionResponseDTO> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody FidelizacionRequestDTO dto) {
+
+        return ResponseEntity.ok(service.actualizar(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public String eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+
         service.eliminar(id);
-        return "Fidelización eliminada";
+
+        return ResponseEntity.noContent().build();
     }
 }

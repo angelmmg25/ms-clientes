@@ -2,12 +2,17 @@ package cl.kiosko.ms_clientes.DTO;
 
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
-import lombok.Data;
+import lombok.*;
 
-@Data
-public class FidelizacionDTO {
+@Getter
+@Setter
+@NoArgsConstructor
+@AllArgsConstructor
+@Builder
+public class FidelizacionRequestDTO {
 
-    @Min(value = 0, message = "Los puntos no pueden ser negativos")
+    @Min(value = 0,
+            message = "Los puntos acumulados no pueden ser negativos")
     private int puntosAcumulados;
 
     @NotNull(message = "El clienteId es obligatorio")

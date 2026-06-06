@@ -1,9 +1,11 @@
 package cl.kiosko.ms_clientes.controller;
 
-import cl.kiosko.ms_clientes.DTO.ClienteDTO;
-import cl.kiosko.ms_clientes.model.Cliente;
+import cl.kiosko.ms_clientes.DTO.ClienteRequestDTO;
+import cl.kiosko.ms_clientes.DTO.ClienteResponseDTO;
 import cl.kiosko.ms_clientes.service.ClienteService;
 import jakarta.validation.Valid;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -18,25 +20,41 @@ public class ClienteController {
         this.service = service;
     }
 
-    @GetMapping
-    public List<Cliente> listar() {
-        return service.listar();
+    @PostMapping
+    public ResponseEntity<ClienteResponseDTO> crear(
+            @Valid @RequestBody ClienteRequestDTO dto) {
+
+        ClienteResponseDTO response = service.crear(dto);
+
+        return ResponseEntity.status(HttpStatus.CREATED).body(response);
     }
 
-    @PostMapping
-    public Cliente crear(@Valid @RequestBody ClienteDTO dto) {
-        return service.crear(dto);
+    @GetMapping
+    public ResponseEntity<List<ClienteResponseDTO>> listar() {
+
+        return ResponseEntity.ok(service.listar());
+    }
+
+    @GetMapping("/{id}")
+    public ResponseEntity<ClienteResponseDTO> obtener(
+            @PathVariable Long id) {
+
+        return ResponseEntity.ok(service.obtener(id));
     }
 
     @PutMapping("/{id}")
-    public Cliente actualizar(@PathVariable Long id,
-                              @Valid @RequestBody ClienteDTO dto) {
-        return service.actualizar(id, dto);
+    public ResponseEntity<ClienteResponseDTO> actualizar(
+            @PathVariable Long id,
+            @Valid @RequestBody ClienteRequestDTO dto) {
+
+        return ResponseEntity.ok(service.actualizar(id, dto));
     }
 
     @DeleteMapping("/{id}")
-    public String eliminar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
+
         service.eliminar(id);
-        return "Cliente eliminado";
+
+        return ResponseEntity.noContent().build();
     }
 }
