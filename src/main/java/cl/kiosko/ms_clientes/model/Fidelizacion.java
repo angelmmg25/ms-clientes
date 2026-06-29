@@ -1,5 +1,6 @@
 package cl.kiosko.ms_clientes.model;
 
+import com.fasterxml.jackson.annotation.JsonBackReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
@@ -26,5 +27,6 @@ public class Fidelizacion {
     @NotNull(message = "El cliente es obligatorio")
     @OneToOne
     @JoinColumn(name = "id_cliente", nullable = false)
+    @JsonBackReference
     private Cliente cliente;
 }

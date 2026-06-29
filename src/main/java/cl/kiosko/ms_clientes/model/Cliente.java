@@ -1,5 +1,6 @@
 package cl.kiosko.ms_clientes.model;
 
+import com.fasterxml.jackson.annotation.JsonManagedReference;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -32,8 +33,11 @@ public class Cliente {
     @Column(name = "email", nullable = false, unique = true, length = 100)
     private String email;
 
-    @OneToOne(mappedBy = "cliente",
+    @OneToOne(
+            mappedBy = "cliente",
             cascade = CascadeType.ALL,
-            orphanRemoval = true)
+            orphanRemoval = true
+    )
+    @JsonManagedReference
     private Fidelizacion fidelizacion;
 }
